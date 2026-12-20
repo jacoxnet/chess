@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Color, PieceSymbol } from 'chess.js';
 import type { GameSnapshot } from '../game/types';
+import { BOARD_THEMES, type BoardThemeId } from '../game/themes';
 import { formatStatusText } from '../game/chessGame';
 import {
   DIFFICULTY_PRESETS,
@@ -20,6 +21,8 @@ interface SidePanelProps {
   aiError: string | null;
   flipped: boolean;
   autoFlip: boolean;
+  theme: BoardThemeId;
+  onThemeChange: (theme: BoardThemeId) => void;
   onModeChange: (mode: GameMode) => void;
   onPlayerColorChange: (color: Color) => void;
   onDifficultyChange: (difficulty: DifficultyId) => void;
@@ -34,11 +37,13 @@ function CapturedRow({
   pieces,
   pieceColor,
   advantage,
+  theme,
 }: {
   label: string;
   pieces: PieceSymbol[];
   pieceColor: Color;
   advantage: number;
+  theme: BoardThemeId;
 }) {
   return (
     <div className="captured-row">
@@ -52,7 +57,7 @@ function CapturedRow({
         ) : (
           pieces.map((p, i) => (
             <span key={`${p}-${i}`} className="captured-piece-icon">
-              <ChessPiece type={p} color={pieceColor} />
+              <ChessPiece type={p} color={pieceColor} theme={theme} />
             </span>
           ))
         )}
@@ -79,6 +84,8 @@ export function SidePanel({
   aiError,
   flipped,
   autoFlip,
+  theme,
+  onThemeChange,
   onModeChange,
   onPlayerColorChange,
   onDifficultyChange,
@@ -233,6 +240,7 @@ export function SidePanel({
           pieces={snapshot.captured.byWhite}
           pieceColor="b"
           advantage={snapshot.captured.materialDiff > 0 ? snapshot.captured.materialDiff : 0}
+          theme={theme}
         />
         <CapturedRow
           label="Black captured"
@@ -241,6 +249,7 @@ export function SidePanel({
           advantage={
             snapshot.captured.materialDiff < 0 ? Math.abs(snapshot.captured.materialDiff) : 0
           }
+          theme={theme}
         />
       </div>
 
@@ -308,6 +317,26 @@ export function SidePanel({
           <button type="button" className="btn btn-primary" onClick={onNewGame}>
             New Game
           </button>
+        </div>
+
+        <div className="theme-control">
+          <span className="ai-label">Style</span>
+          <div className="segmented theme-segmented" role="radiogroup" aria-label="Board and piece style">
+            {BOARD_THEMES.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                role="radio"
+                aria-checked={theme === opt.id}
+                className={`seg-btn theme-btn ${theme === opt.id ? 'seg-active' : ''}`}
+                onClick={() => onThemeChange(opt.id)}
+                title={opt.description}
+              >
+                <span className={`theme-swatch theme-swatch-${opt.id}`} aria-hidden="true" />
+                <span>{opt.label}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         {mode === 'pvp' && (

@@ -1,9 +1,11 @@
 import type { Color } from 'chess.js';
 import type { PromotionPiece } from '../game/types';
+import type { BoardThemeId } from '../game/themes';
 import { ChessPiece } from './ChessPiece';
 
 interface PromotionModalProps {
   color: Color;
+  theme: BoardThemeId;
   onSelect: (piece: PromotionPiece) => void;
   onCancel: () => void;
 }
@@ -15,7 +17,7 @@ const PROMOTION_OPTIONS: { piece: PromotionPiece; label: string }[] = [
   { piece: 'n', label: 'Knight' },
 ];
 
-export function PromotionModal({ color, onSelect, onCancel }: PromotionModalProps) {
+export function PromotionModal({ color, theme, onSelect, onCancel }: PromotionModalProps) {
   return (
     <div
       className="modal-backdrop"
@@ -35,7 +37,7 @@ export function PromotionModal({ color, onSelect, onCancel }: PromotionModalProp
               onClick={() => onSelect(piece)}
               aria-label={`Promote to ${label}`}
             >
-              <ChessPiece type={piece} color={color} />
+              <ChessPiece type={piece} color={color} theme={theme} />
               <span>{label}</span>
             </button>
           ))}

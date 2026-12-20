@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
 import type { Color, Square } from 'chess.js';
 import type { PieceOnSquare } from '../game/types';
+import type { BoardThemeId } from '../game/themes';
 import { FILES, RANKS, isLightSquare, toSquare } from '../game/chessGame';
 import { ChessPiece } from './ChessPiece';
 
 interface BoardProps {
   pieces: PieceOnSquare[];
   turn: Color;
+  theme: BoardThemeId;
   flipped: boolean;
   selectedSquare: Square | null;
   legalTargets: Square[];
@@ -20,6 +22,7 @@ interface BoardProps {
 export function Board({
   pieces,
   turn,
+  theme,
   flipped,
   selectedSquare,
   legalTargets,
@@ -47,7 +50,7 @@ export function Board({
   const fileIndices = flipped ? [...displayIndices].reverse() : displayIndices;
 
   return (
-    <div className="board-wrapper">
+    <div className="board-wrapper" data-theme={theme}>
       <div className="board" role="grid" aria-label="Chess board">
         {rankIndices.map((rankIndex, rowPos) =>
           fileIndices.map((fileIndex, colPos) => {
@@ -142,7 +145,7 @@ export function Board({
                       setDragOver(null);
                     }}
                   >
-                    <ChessPiece type={piece.type} color={piece.color} />
+                    <ChessPiece type={piece.type} color={piece.color} theme={theme} />
                   </div>
                 )}
 

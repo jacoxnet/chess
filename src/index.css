@@ -793,6 +793,235 @@ kbd {
   flex: 1;
 }
 
+/* Theme selector */
+.theme-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.theme-segmented {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+}
+
+.theme-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.theme-swatch-classic {
+  background: linear-gradient(135deg, #e8e2cf 50%, #749664 50%);
+}
+
+.theme-swatch-wood {
+  background: linear-gradient(135deg, #d8b989 50%, #774928 50%);
+}
+
+.theme-swatch-ivory {
+  background: linear-gradient(135deg, #f3ebd8 50%, #5b5046 50%);
+}
+
+/* Antique Wood Board Theme */
+.board-wrapper[data-theme='wood'] {
+  --sq-light: #d7b785;
+  --sq-dark: #744625;
+  --sq-selected: rgba(235, 190, 82, 0.62);
+  --sq-last-move: rgba(226, 178, 72, 0.36);
+  --sq-coord-light: #5c371c;
+  --sq-coord-dark: #ebd4ad;
+
+  padding: 13px;
+  border-color: #7c5833;
+  background:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 215, 165, 0.04) 0px,
+      rgba(255, 215, 165, 0.04) 2px,
+      rgba(24, 11, 4, 0.14) 3px,
+      rgba(24, 11, 4, 0.05) 7px
+    ),
+    linear-gradient(145deg, #5c381f 0%, #3d2211 52%, #29150a 100%);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(238, 199, 137, 0.32),
+    inset 0 0 0 2px rgba(24, 11, 4, 0.55);
+}
+
+.board-wrapper[data-theme='wood'] .board {
+  border: 2px solid rgba(214, 174, 108, 0.42);
+  box-shadow:
+    inset 0 0 18px rgba(32, 14, 4, 0.32),
+    0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.board-wrapper[data-theme='wood'] .square-light {
+  background-color: var(--sq-light);
+  background-image:
+    repeating-linear-gradient(
+      4deg,
+      rgba(128, 78, 32, 0.09) 0px,
+      rgba(128, 78, 32, 0.09) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      -3deg,
+      rgba(255, 238, 200, 0.16) 0px,
+      rgba(255, 238, 200, 0.16) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(160deg, rgba(255, 240, 205, 0.18) 0%, rgba(122, 74, 30, 0.16) 100%);
+}
+
+.board-wrapper[data-theme='wood'] .square-dark {
+  background-color: var(--sq-dark);
+  background-image:
+    repeating-linear-gradient(
+      6deg,
+      rgba(28, 12, 4, 0.24) 0px,
+      rgba(28, 12, 4, 0.24) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      -2deg,
+      rgba(182, 126, 70, 0.1) 0px,
+      rgba(182, 126, 70, 0.1) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(160deg, rgba(160, 102, 52, 0.12) 0%, rgba(28, 12, 4, 0.26) 100%);
+}
+
+.board-wrapper[data-theme='wood'] .square-checked {
+  background-image: radial-gradient(
+    circle at center,
+    rgba(220, 48, 36, 0.9) 0%,
+    rgba(195, 36, 26, 0.6) 45%,
+    rgba(195, 36, 26, 0) 80%
+  );
+}
+
+.board-wrapper[data-theme='wood'] .coord {
+  font-family: Georgia, 'Times New Roman', serif;
+  opacity: 0.92;
+}
+
+.board-wrapper[data-theme='wood'] .chess-piece {
+  filter: drop-shadow(0 3px 2.5px rgba(24, 10, 2, 0.42));
+}
+
+.board-wrapper[data-theme='wood'] .legal-dot {
+  background: rgba(46, 24, 9, 0.36);
+}
+
+.board-wrapper[data-theme='wood'] .capture-ring {
+  border-color: rgba(46, 24, 9, 0.38);
+}
+
+/* Heirloom Ivory Board Theme */
+.board-wrapper[data-theme='ivory'] {
+  --sq-light: #f2ead8;
+  --sq-dark: #5e5348;
+  --sq-selected: rgba(218, 186, 102, 0.56);
+  --sq-last-move: rgba(212, 182, 106, 0.32);
+  --sq-coord-light: #6b5b47;
+  --sq-coord-dark: #efe6d4;
+
+  padding: 13px;
+  border-color: rgba(214, 194, 148, 0.44);
+  background:
+    linear-gradient(145deg, #322c27 0%, #201c19 52%, #151210 100%);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 246, 224, 0.2),
+    inset 0 0 0 2px rgba(10, 8, 6, 0.65);
+}
+
+.board-wrapper[data-theme='ivory'] .board {
+  border: 2px solid rgba(218, 198, 152, 0.4);
+  box-shadow:
+    inset 0 0 14px rgba(18, 14, 10, 0.24),
+    0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.board-wrapper[data-theme='ivory'] .square-light {
+  background-color: var(--sq-light);
+  background-image:
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(218, 200, 168, 0.14) 44%,
+      rgba(182, 162, 128, 0.14) 56%,
+      rgba(255, 252, 244, 0.32) 100%
+    ),
+    repeating-linear-gradient(
+      118deg,
+      rgba(168, 148, 116, 0.055) 0px,
+      rgba(168, 148, 116, 0.055) 2px,
+      transparent 2px,
+      transparent 11px
+    );
+}
+
+.board-wrapper[data-theme='ivory'] .square-dark {
+  background-color: var(--sq-dark);
+  background-image:
+    linear-gradient(
+      132deg,
+      rgba(240, 228, 206, 0.1) 0%,
+      rgba(56, 48, 42, 0.14) 50%,
+      rgba(26, 22, 18, 0.26) 100%
+    ),
+    repeating-linear-gradient(
+      122deg,
+      rgba(242, 232, 212, 0.04) 0px,
+      rgba(242, 232, 212, 0.04) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+}
+
+.board-wrapper[data-theme='ivory'] .square-checked {
+  background-image: radial-gradient(
+    circle at center,
+    rgba(220, 52, 48, 0.9) 0%,
+    rgba(195, 38, 36, 0.58) 45%,
+    rgba(195, 38, 36, 0) 80%
+  );
+}
+
+.board-wrapper[data-theme='ivory'] .coord {
+  font-family: Georgia, 'Times New Roman', serif;
+  opacity: 0.9;
+}
+
+.board-wrapper[data-theme='ivory'] .chess-piece {
+  filter: drop-shadow(0 3px 2.8px rgba(18, 14, 10, 0.36));
+}
+
+.board-wrapper[data-theme='ivory'] .legal-dot {
+  background: rgba(34, 28, 22, 0.32);
+}
+
+.board-wrapper[data-theme='ivory'] .capture-ring {
+  border-color: rgba(34, 28, 22, 0.34);
+}
+
 @media (max-width: 860px) {
   .app-shell {
     padding: 14px 14px 28px;

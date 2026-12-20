@@ -3,6 +3,11 @@ import type { Color, Square } from 'chess.js';
 import { ChessGame } from './game/chessGame';
 import type { GameSnapshot, PromotionPiece } from './game/types';
 import {
+  loadSavedBoardTheme,
+  saveBoardTheme,
+  type BoardThemeId,
+} from './game/themes';
+import {
   DIFFICULTY_PRESETS,
   type DifficultyId,
   type EngineStats,
@@ -32,6 +37,7 @@ export function App() {
   const [selectedSquare, setSelectedSquare] = useState<Square | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [autoFlip, setAutoFlip] = useState(false);
+  const [theme, setTheme] = useState<BoardThemeId>(() => loadSavedBoardTheme());
   const [pendingPromotion, setPendingPromotion] = useState<PendingPromotion | null>(
     null,
   );
@@ -342,6 +348,11 @@ export function App() {
     setDifficulty(nextDifficulty);
   }, []);
 
+  const handleThemeChange = useCallback((nextTheme: BoardThemeId) => {
+    setTheme(nextTheme);
+    saveBoardTheme(nextTheme);
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
@@ -395,6 +406,7 @@ export function App() {
           <Board
             pieces={snapshot.board}
             turn={snapshot.turn}
+            theme={theme}
             flipped={flipped}
             selectedSquare={selectedSquare}
             legalTargets={legalTargets}
@@ -416,6 +428,8 @@ export function App() {
           aiError={aiError}
           flipped={flipped}
           autoFlip={autoFlip}
+          theme={theme}
+          onThemeChange={handleThemeChange}
           onModeChange={handleModeChange}
           onPlayerColorChange={handlePlayerColorChange}
           onDifficultyChange={handleDifficultyChange}
@@ -429,6 +443,7 @@ export function App() {
       {pendingPromotion && (
         <PromotionModal
           color={pendingPromotion.color}
+          theme={theme}
           onSelect={(piece) =>
             commitMove(pendingPromotion.from, pendingPromotion.to, piece)
           }
